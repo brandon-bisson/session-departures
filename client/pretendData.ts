@@ -3,6 +3,8 @@ export const sessions = [
 	{
 		id: 1,
 		title: 'Kathleen Migrations Session',
+		date: '2026-11-16',
+		time: '14:00',
 		day: 'Mon 16 Nov',
 		startsAt: '2:00pm',
 		location: 'Room 2',
@@ -13,6 +15,8 @@ export const sessions = [
 	{
 		id: 2,
 		title: 'Brandon useMutation',
+		date: '2026-11-17',
+		time: '10:00',
 		day: 'Tue 17 Nov',
 		startsAt: '10:00am',
 		location: 'Room 1',
@@ -23,11 +27,13 @@ export const sessions = [
 	{
 		id: 3,
 		title: 'Tech Session with Josh & Brandon',
+		date: '2026-11-18',
+		time: '13:00',
 		day: 'Wed 18 Nov',
 		startsAt: '1:00pm',
 		location: 'Room 3',
 		host: 'Josh & Brandon',
 		who: 'Hosted by Josh & Brandon',
-		signups: [],
+		signups: [] as string[],
 	},
 ]

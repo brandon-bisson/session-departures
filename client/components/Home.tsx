@@ -1,13 +1,7 @@
 import type React from 'react'
 import { Link } from 'react-router'
 import NeonBackground from './NeonBackground.tsx'
-
-// Pretend data until Brandon and Josh's database is merged
-const sessions = [
-  { id: 1, title: 'Kathleen Migrations Session', day: 'Mon 16 Nov', startsAt: '2:00pm', location: 'Room 2', who: 'Hosted by Kathleen' },
-  { id: 2, title: 'Brandon useMutation', day: 'Tue 17 Nov', startsAt: '10:00am', location: 'Room 1', who: 'Hosted by Brandon' },
-  { id: 3, title: 'Tech Session with Josh & Brandon', day: 'Wed 18 Nov', startsAt: '1:00pm', location: 'Room 3', who: 'Hosted by Josh & Brandon' },
-]
+import { sessions } from '../pretendData.ts'
 
 // The next upcoming session, used by the Sign Up and Edit tiles
 const next = sessions[0]
@@ -79,7 +73,7 @@ export default function Home() {
         </section>
 
         {/* 2. Page tiles */}
-        <div className="relative z-10 mb-10 mt-40 grid grid-cols-1 gap-10 [perspective:1200px] md:grid-cols-3">
+        <div className="relative z-10 mb-10 mt-64 grid grid-cols-1 gap-10 [perspective:1200px] md:grid-cols-3">
           {tiles.map((tile) => (
             <Link key={tile.title} to={tile.to} className="group relative block">
               <div
