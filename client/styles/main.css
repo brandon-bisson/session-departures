@@ -2,11 +2,74 @@
 @tailwind components;
 @tailwind utilities;
 
-@keyframes flow {
-  to { stroke-dashoffset: -260; }
-}
-.animate-flow { animation: flow 6s linear infinite; }
+/* ---------- Animations ---------- */
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-flow { animation: none; }
+/* Flowing energy streams */
+@keyframes flow {
+	to { stroke-dashoffset: -260; }
 }
+
+/* Train racing across the screen */
+@keyframes train-run {
+	from { transform: translateX(-1000px); }
+	to   { transform: translateX(calc(100vw + 120px)); }
+}
+
+/* Lightning flicker */
+@keyframes flicker {
+	0%, 100% { opacity: 0; }
+	4%  { opacity: 1; }
+	8%  { opacity: 0.2; }
+	12% { opacity: 1; }
+	18% { opacity: 0; }
+}
+
+/* Spinning 3D cube */
+@keyframes cube-spin {
+	from { transform: rotateX(-25deg) rotateY(0deg); }
+	to   { transform: rotateX(-25deg) rotateY(360deg); }
+}
+
+/* Tilted AI lens rings */
+@keyframes lens-spin {
+	from { transform: rotateX(72deg) rotateZ(0deg); }
+	to   { transform: rotateX(72deg) rotateZ(360deg); }
+}
+
+/* Grid floor gliding towards you */
+@keyframes floor-move {
+	to { background-position: 0 64px, 0 64px; }
+}
+
+.animate-flow { animation: flow 6s linear infinite; }
+.train-run    { animation: train-run 10s linear infinite; }
+.flicker      { animation: flicker 2.4s linear infinite; }
+.cube-spin    { animation: cube-spin 18s linear infinite; }
+.lens-spin    { animation: lens-spin 40s linear infinite; }
+.floor-move   { animation: floor-move 3s linear infinite; }
+
+/* Turn motion off for people who've asked their computer to reduce it */
+@media (prefers-reduced-motion: reduce) {
+	.animate-flow, .cube-spin, .lens-spin, .floor-move { animation: none; }
+	.train-run { animation: none; transform: translateX(20vw); }
+	.flicker   { animation: none; opacity: 0.6; }
+}
+
+/* Speed streaks rushing past */
+@keyframes speed-line {
+  from { transform: translateX(100vw); }
+  to   { transform: translateX(-120%); }
+}
+.speed-line { animation: speed-line 1.4s linear infinite; }
+
+/* Train wheels turning */
+@keyframes wheel-spin {
+  to { transform: rotate(360deg); }
+}
+.wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheel-spin 0.5s linear infinite;
+}
+
+.animate-flow, .cube-spin, .lens-spin, .floor-move, .speed-line, .wheel-spin { animation: none; }

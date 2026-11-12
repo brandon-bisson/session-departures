@@ -1,3 +1,4 @@
+import type React from 'react'
 import { Link } from 'react-router'
 import NeonBackground from './NeonBackground.tsx'
 
@@ -12,12 +13,37 @@ const sessions = [
 const next = sessions[0]
 
 const tiles = [
-  { title: 'Create a Session', text: 'Set up a new session for your kaupapa', to: '/sessions/new', color: '#ffc247', icon: 'plus' },
-  { title: 'Sign Up', text: `Join the next session: ${next.title}`, to: `/sessions/${next.id}`, color: '#3b9eff', icon: 'user' },
-  { title: 'Edit Session', text: `Update the next session: ${next.title}`, to: `/sessions/${next.id}/edit`, color: '#a87bff', icon: 'pen' },
+  { title: 'Create a Session', button: 'Start', to: '/sessions/new', color: '#3b9eff', icon: 'plus', tilt: 12 },
+  { title: 'Sign Up', button: 'Join', to: `/sessions/${next.id}`, color: '#a87bff', icon: 'user', tilt: 0 },
+  { title: 'Edit Session', button: 'Update', to: `/sessions/${next.id}/edit`, color: '#ffc247', icon: 'pen', tilt: -12 },
 ]
 
 const exo = { fontFamily: "'Exo 2', sans-serif" }
+const mono = { fontFamily: "'JetBrains Mono', monospace" }
+
+// One split-flap tile on the departure board
+function FlapTile({ ch, teal }: { ch: string; teal?: boolean }) {
+  const blank = ch === ' '
+  return (
+    <span
+      className="relative flex h-16 w-11 items-center justify-center rounded-md border text-4xl font-bold sm:h-[118px] sm:w-[84px] sm:rounded-lg sm:text-[82px]"
+      style={{
+        ...mono,
+        background: blank ? '#0b1222' : '#131d3c',
+        borderColor: teal ? '#2fe0c8' : '#22305a',
+        color: teal ? '#7cf5e3' : '#ffd27a',
+        textShadow: teal ? '0 0 14px rgba(47,224,200,0.7)' : '0 0 14px rgba(255,194,71,0.6)',
+        boxShadow: teal
+          ? '0 8px 18px rgba(0,0,0,0.5), 0 0 22px rgba(47,224,200,0.35)'
+          : '0 8px 18px rgba(0,0,0,0.5), 0 0 18px rgba(255,194,71,0.15)',
+      }}
+    >
+      {blank ? '' : ch}
+      {/* the split line across the middle */}
+      <span className="absolute inset-x-0 top-1/2 h-0.5 bg-[#060a1a]" />
+    </span>
+  )
+}
 
 function TileIcon({ name, color }: { name: string; color: string }) {
   return (
@@ -34,44 +60,75 @@ export default function Home() {
     <div className="relative min-h-screen overflow-hidden bg-[#060a1a] font-[Inter] text-[#eaf0ff]">
       <NeonBackground />
 
-      <main className="relative mx-auto w-full max-w-[1200px] px-8 pb-40 pt-16">
-        {/* Welcome */}
-        <section className="mb-14 text-center">
-          <p className="mb-4 text-base tracking-[0.4em] text-[#b4bfd9]">NAU MAI · HAERE MAI</p>
-          <h1 style={exo} className="mb-4 text-6xl font-extrabold italic text-[#f3f6ff] [text-shadow:0_0_24px_rgba(59,158,255,0.45)] md:text-7xl">
-            The Best Team
+      <main className="relative mx-auto w-full max-w-[1200px] px-8 pb-40 pt-14">
+        {/* 1. Departure board heading */}
+        <section className="flex flex-col items-center gap-3 sm:gap-4">
+          <div style={mono} className="mb-1 flex flex-wrap items-center justify-center gap-4 text-sm tracking-[0.3em] text-[#ffd27a]">
+            <span className="rounded border border-[#ffc247] px-3 py-1.5">PLATFORM 1</span>
+            <span>NAU MAI · HAERE MAI</span>
+          </div>
+          <h1 className="flex flex-col items-center gap-3 sm:gap-4">
+            <span className="sr-only">The Best Team</span>
+            <span aria-hidden="true" className="flex gap-1.5 sm:gap-2">
+              {'THE BEST'.split('').map((ch, i) => <FlapTile key={i} ch={ch} />)}
+            </span>
+            <span aria-hidden="true" className="flex gap-1.5 sm:gap-2">
+              {'TEAM'.split('').map((ch, i) => <FlapTile key={i} ch={ch} teal />)}
+            </span>
           </h1>
-          <p className="text-xl text-[#b4bfd9]">Pair programming sessions for our cohort.</p>
         </section>
 
-        {/* Page tiles */}
-        <div className="mb-20 grid grid-cols-1 gap-8 md:grid-cols-3">
+        {/* 2. Page tiles */}
+        <div className="relative z-10 mb-10 mt-40 grid grid-cols-1 gap-10 [perspective:1200px] md:grid-cols-3">
           {tiles.map((tile) => (
-            <Link
-              key={tile.title}
-              to={tile.to}
-              className="group flex min-h-72 flex-col items-center justify-center gap-5 rounded-3xl border-2 bg-[#0c1430]/90 p-10 text-center backdrop-blur-md transition duration-200 hover:-translate-y-2"
-              style={{
-                borderColor: tile.color,
-                boxShadow: `0 0 36px ${tile.color}55, inset 0 0 24px ${tile.color}33`,
-              }}
-            >
-              <TileIcon name={tile.icon} color={tile.color} />
-              <span className="text-3xl font-semibold text-[#f3f6ff]">{tile.title}</span>
-              <span className="text-lg text-[#c9d2ea]">{tile.text}</span>
-              <span
-                aria-hidden="true"
-                className="mt-2 inline-flex h-12 w-12 items-center justify-center rounded-full border-2 text-xl transition group-hover:translate-x-1"
-                style={{ borderColor: tile.color, color: tile.color }}
+            <Link key={tile.title} to={tile.to} className="group relative block">
+              <div
+                className="relative flex h-80 flex-col items-center justify-end gap-6 overflow-hidden rounded-[28px] border-2 p-8 text-center backdrop-blur-md transition duration-300 [transform:rotateY(var(--tilt))] group-hover:[transform:rotateY(0deg)_translateY(-10px)]"
+                style={
+                  {
+                    '--tilt': `${tile.tilt}deg`,
+                    borderColor: tile.color,
+                    background: `linear-gradient(180deg, ${tile.color}55 0%, #0c1430 75%)`,
+                    boxShadow: `0 0 40px ${tile.color}66, inset 0 0 30px ${tile.color}33`,
+                  } as React.CSSProperties
+                }
               >
-                →
-              </span>
+                <svg aria-hidden="true" className="absolute inset-x-0 top-10 w-full opacity-40" viewBox="0 0 300 120" fill="none">
+                  <path d="M0 120 L70 50 L110 85 L170 20 L230 80 L260 60 L300 100 L300 120 Z" fill={tile.color} fillOpacity="0.35" />
+                  <path d="M150 38 L170 20 L188 38" stroke="#ffffff" strokeWidth="3" />
+                </svg>
+                <div className="relative">
+                  <TileIcon name={tile.icon} color="#ffffff" />
+                </div>
+                <span className="relative text-3xl font-bold text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.6)]">{tile.title}</span>
+                <span
+                  className="relative inline-flex min-h-12 items-center gap-3 rounded-full border-2 bg-[#060a1a]/70 px-8 text-lg font-semibold text-white transition-all group-hover:gap-5"
+                  style={{ borderColor: tile.color, boxShadow: `0 0 18px ${tile.color}88` }}
+                >
+                  {tile.button} <span aria-hidden="true">→</span>
+                </span>
+              </div>
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-6 left-8 right-8 h-8 rounded-full blur-xl"
+                style={{ backgroundColor: tile.color, opacity: 0.5 }}
+              />
             </Link>
           ))}
         </div>
 
-        {/* Sessions list */}
-        <section>
+        {/* 3. Browse button */}
+        <div className="mb-20 flex justify-center">
+          <a
+            href="#sessions"
+            className="inline-flex min-h-14 items-center gap-4 rounded-full border-2 border-[#2fe0c8] bg-[#060a1a]/80 px-12 text-2xl font-semibold text-white shadow-[0_0_28px_rgba(47,224,200,0.5)] backdrop-blur-md transition-all hover:gap-6"
+          >
+            Browse Sessions <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        {/* 4. Sessions list */}
+        <section id="sessions" className="scroll-mt-8">
           <h2 style={exo} className="mb-6 text-4xl font-extrabold italic text-[#f3f6ff]">
             Upcoming Sessions
           </h2>
