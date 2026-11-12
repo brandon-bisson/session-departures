@@ -4,7 +4,7 @@ import type {
   SessionData,
   SignUps,
   SignUpData,
-} from '../../models/Sessions.ts'
+} from '../../models/sessions.ts'
 
 export function getSessions(): Promise<Sessions[]> {
   return db('sessions').select('*').orderBy('starts_at').orderBy('id')
