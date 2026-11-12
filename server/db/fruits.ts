@@ -1,17 +1,39 @@
 import db from './connection.ts'
-import { Fruit, FruitData } from '../../models/fruit.ts'
+import type {
+  Sessions,
+  SessionData,
+  SignUps,
+  SignUpData,
+} from '../../models/Sessions.ts'
 
-export async function getAllFruits() {
-  const fruit = await db('fruit').select()
-  return fruit as Fruit[]
+export function getSessions(): Promise<Session[]> {
+  return db('sessions').select('*').orderBy('starts_at').orderBy('id')
 }
-
-export async function getFruitById(id: number | string) {
-  const fruit = await db('fruit').select().first().where({ id })
-  return fruit as Fruit
+export function getSessionsById(id: number): Promise<Session | undefined> {
+  return db('sessions').where({ id }).first()
 }
-
-export async function addFruit(data: FruitData) {
-  const [id] = await db('fruit').insert(data)
-  return id
+export async function createSession(data: SessionData) {
+  const [id] = await db('sessions').insert(data)
+  return getSessionsById(id)
+}
+export async function updateSessions(id: number, data: SessionData) {
+  await db('sessions').where({ id }).update(data)
+  return getSessionsById(id)
+}
+export function deleteSessions(id: number) {
+  return db('sessions').where({ id }).del()
+}
+export function getSignUps(sessionId?: number): Promise<SignUps[]> {
+  const query = db('sign_ups').select('*').orderBy('id')
+  return sessionId === undefined ? query : query.where('session_id', sessionId)
+}
+export function getSignUp(id: number): Promise<SignUps | undefined> {
+  return db('sign_up').where({ id }).first()
+}
+export async function createSignup(data: SignUpData) {
+  const [id] = await db('sign_ups').insert(data)
+  return getSignUps(id)
+}
+export function deleteSignUp(id: number) {
+  return db('sign_ups').where({ id }).del()
 }
