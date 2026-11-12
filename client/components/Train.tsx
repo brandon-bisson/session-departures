@@ -16,9 +16,9 @@ const fadeEdges = {
   WebkitMaskImage: 'linear-gradient(90deg, transparent, black 12%, black 88%, transparent)',
 }
 
-export default function Train() {
+export default function Train({ top = 375 }: { top?: number }) {
   return (
-    <div aria-hidden="true" className="absolute inset-x-0 top-[375px] h-[330px]">
+    <div aria-hidden="true" className="absolute inset-x-0 h-[330px]" style={{ top }}>
       {/* ---------- Track ---------- */}
       <div className="absolute inset-x-0 top-[126px]" style={fadeEdges}>
         {/* glow the train sits in */}
