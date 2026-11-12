@@ -14,7 +14,7 @@ export async function up(knex) {
     .createTable('sign_ups', (table) => {
       table.increments('id')
       table
-        .integer('session_id')
+        .integer('sessions_id')
         .references('id')
         .inTable('sessions')
         .onDelete('CASCADE')
@@ -27,6 +27,6 @@ export async function up(knex) {
  * @returns { Promise<void> }
  */
 export async function down(knex) {
-  await knex.schema.dropTable('sessions')
   await knex.schema.dropTable('sign_ups')
+  await knex.schema.dropTable('sessions')
 }

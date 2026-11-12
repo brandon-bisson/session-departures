@@ -33,17 +33,17 @@ export async function seed(knex) {
   await knex('sign_ups').insert([
     {
       id: 1,
-      session_id: 1,
+      sessions_id: 1,
       name: 'Brandon',
     },
     {
       id: 2,
-      session_id: 2,
+      sessions_id: 2,
       name: 'Josh',
     },
     {
       id: 3,
-      session_id: 3,
+      sessions_id: 3,
       name: 'Kathleen',
     },
   ])

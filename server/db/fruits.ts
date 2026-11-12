@@ -25,14 +25,14 @@ export function deleteSessions(id: number) {
 }
 export function getSignUps(sessionId?: number): Promise<SignUps[]> {
   const query = db('sign_ups').select('*').orderBy('id')
-  return sessionId === undefined ? query : query.where('session_id', sessionId)
+  return sessionId === undefined ? query : query.where('sessions_id', sessionId)
 }
 export function getSignUp(id: number): Promise<SignUps | undefined> {
   return db('sign_ups').where({ id }).first()
 }
 export async function createSignup(data: SignUpData) {
   const [id] = await db('sign_ups').insert(data)
-  return getSignUps(id)
+  return getSignUps(data.sessions_id)
 }
 export function deleteSignUp(id: number) {
   return db('sign_ups').where({ id }).del()
