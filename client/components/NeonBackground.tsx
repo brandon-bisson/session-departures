@@ -1,5 +1,6 @@
 import Train from './Train.tsx'
 import SpeedLines from './SpeedLines.tsx'
+import Atmosphere from './Atmosphere.tsx'
 
 // AI lens: tilted glowing rings behind the heading
 function Lens() {
@@ -40,8 +41,11 @@ function Cube() {
 export default function NeonBackground() {
 	return (
 		<div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-			{/* Speed streaks – first, so they sit behind everything */}
-			<SpeedLines />
+			  {/* Sky: nebula glow, stars and neon mountains – behind everything */}
+      <Atmosphere />
+
+      {/* Speed streaks */}
+      <SpeedLines />
 
 			<Lens />
 			<Cube />
