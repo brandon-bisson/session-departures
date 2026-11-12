@@ -8,10 +8,13 @@ const sessions = [
   { id: 3, title: 'Tech Session with Josh & Brandon', day: 'Wed 18 Nov', startsAt: '1:00pm', location: 'Room 3', who: 'Hosted by Josh & Brandon' },
 ]
 
+// The next upcoming session, used by the Sign Up and Edit tiles
+const next = sessions[0]
+
 const tiles = [
-  { title: 'Create a Session', text: 'Set up a new session for your kaupapa', href: '/sessions/new', color: '#ffc247', icon: 'plus' },
-  { title: 'Sign Up', text: 'Choose a session and add your name', href: '#sessions', color: '#3b9eff', icon: 'user' },
-  { title: 'Edit Session', text: 'Update the time, place or topic', href: '#sessions', color: '#a87bff', icon: 'pen' },
+  { title: 'Create a Session', text: 'Set up a new session for your kaupapa', to: '/sessions/new', color: '#ffc247', icon: 'plus' },
+  { title: 'Sign Up', text: `Join the next session: ${next.title}`, to: `/sessions/${next.id}`, color: '#3b9eff', icon: 'user' },
+  { title: 'Edit Session', text: `Update the next session: ${next.title}`, to: `/sessions/${next.id}/edit`, color: '#a87bff', icon: 'pen' },
 ]
 
 const exo = { fontFamily: "'Exo 2', sans-serif" }
@@ -44,10 +47,10 @@ export default function Home() {
         {/* Page tiles */}
         <div className="mb-20 grid grid-cols-1 gap-8 md:grid-cols-3">
           {tiles.map((tile) => (
-            <a
+            <Link
               key={tile.title}
-              href={tile.href}
-              className="group flex min-h-72 flex-col items-center justify-center gap-5 rounded-3xl border-2 bg-[#0c1430]/90 p-10 text-center transition duration-200 hover:-translate-y-2"
+              to={tile.to}
+              className="group flex min-h-72 flex-col items-center justify-center gap-5 rounded-3xl border-2 bg-[#0c1430]/90 p-10 text-center backdrop-blur-md transition duration-200 hover:-translate-y-2"
               style={{
                 borderColor: tile.color,
                 boxShadow: `0 0 36px ${tile.color}55, inset 0 0 24px ${tile.color}33`,
@@ -57,18 +60,18 @@ export default function Home() {
               <span className="text-3xl font-semibold text-[#f3f6ff]">{tile.title}</span>
               <span className="text-lg text-[#c9d2ea]">{tile.text}</span>
               <span
+                aria-hidden="true"
                 className="mt-2 inline-flex h-12 w-12 items-center justify-center rounded-full border-2 text-xl transition group-hover:translate-x-1"
                 style={{ borderColor: tile.color, color: tile.color }}
-                aria-hidden="true"
               >
                 →
               </span>
-            </a>
+            </Link>
           ))}
         </div>
 
         {/* Sessions list */}
-        <section id="sessions" className="scroll-mt-8">
+        <section>
           <h2 style={exo} className="mb-6 text-4xl font-extrabold italic text-[#f3f6ff]">
             Upcoming Sessions
           </h2>
@@ -76,7 +79,7 @@ export default function Home() {
             {sessions.map((session) => (
               <li
                 key={session.id}
-                className="flex flex-wrap items-center gap-6 rounded-2xl border border-[#2a3a66] bg-[#0c1430]/90 px-8 py-6 shadow-[0_0_24px_rgba(59,158,255,0.15)]"
+                className="flex flex-wrap items-center gap-6 rounded-2xl border border-[#2a3a66] bg-[#0c1430]/90 px-8 py-6 shadow-[0_0_24px_rgba(59,158,255,0.15)] backdrop-blur-md"
               >
                 <div className="min-w-0 flex-1">
                   <h3 className="mb-1 text-2xl font-semibold text-[#f3f6ff]">{session.title}</h3>
