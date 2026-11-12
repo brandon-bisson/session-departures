@@ -31,7 +31,7 @@ export function getSignUp(id: number): Promise<SignUps | undefined> {
   return db('sign_ups').where({ id }).first()
 }
 export async function createSignup(data: SignUpData) {
-  const [id] = await db('sign_ups').insert(data)
+  await db('sign_ups').insert(data)
   return getSignUps(data.sessions_id)
 }
 export function deleteSignUp(id: number) {
