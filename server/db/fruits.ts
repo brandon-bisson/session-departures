@@ -6,10 +6,10 @@ import type {
   SignUpData,
 } from '../../models/Sessions.ts'
 
-export function getSessions(): Promise<Session[]> {
+export function getSessions(): Promise<Sessions[]> {
   return db('sessions').select('*').orderBy('starts_at').orderBy('id')
 }
-export function getSessionsById(id: number): Promise<Session | undefined> {
+export function getSessionsById(id: number): Promise<Sessions | undefined> {
   return db('sessions').where({ id }).first()
 }
 export async function createSession(data: SessionData) {
@@ -28,7 +28,7 @@ export function getSignUps(sessionId?: number): Promise<SignUps[]> {
   return sessionId === undefined ? query : query.where('session_id', sessionId)
 }
 export function getSignUp(id: number): Promise<SignUps | undefined> {
-  return db('sign_up').where({ id }).first()
+  return db('sign_ups').where({ id }).first()
 }
 export async function createSignup(data: SignUpData) {
   const [id] = await db('sign_ups').insert(data)

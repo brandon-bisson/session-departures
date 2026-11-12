@@ -31,12 +31,11 @@ router.post('/', async (req, res) => {
 // PATCH route - Edit a session
 router.patch('/:id', async (req, res) => {
   const id = req.params.id
-  const { data } = req.body
+  const data = req.body
 
   try {
     const updatedSession = await db.updateSessions(Number(id), data)
-
-    res.status(201).json(updatedSession)
+    res.status(200).json(updatedSession)
   } catch (err) {
     console.error(err)
     res.sendStatus(500)
@@ -59,7 +58,7 @@ router.delete('/:id', async (req, res) => {
 router.post('/signup', async (req, res) => {
   try {
     const signup = await db.createSignup(req.body)
-    res.status(201).json(signup)
+    res.status(200).json(signup)
   } catch (err) {
     console.error(err)
     res.sendStatus(500)
