@@ -1,16 +1,8 @@
 import type React from 'react'
 import { Link } from 'react-router'
 import NeonBackground from './NeonBackground.tsx'
-import { sessions } from '../pretendData.ts'
-
-// The next upcoming session, used by the Sign Up and Edit tiles
-const next = sessions[0]
-
-const tiles = [
-  { title: 'Create a Session', button: 'Start', to: '/sessions/new', color: '#3b9eff', icon: 'plus', tilt: 12 },
-  { title: 'Sign Up', button: 'Join', to: `/sessions/${next.id}`, color: '#a87bff', icon: 'user', tilt: 0 },
-  { title: 'Edit Session', button: 'Update', to: `/sessions/${next.id}/edit`, color: '#ffc247', icon: 'pen', tilt: -12 },
-]
+import { useSessions } from '../hooks/useSessions.ts'
+import { prettyDay, prettyTime, sortKey } from '../format.ts'
 
 const exo = { fontFamily: "'Exo 2', sans-serif" }
 const mono = { fontFamily: "'JetBrains Mono', monospace" }
@@ -33,7 +25,6 @@ function FlapTile({ ch, teal }: { ch: string; teal?: boolean }) {
       }}
     >
       {blank ? '' : ch}
-      {/* the split line across the middle */}
       <span className="absolute inset-x-0 top-1/2 h-0.5 bg-[#060a1a]" />
     </span>
   )
@@ -50,6 +41,19 @@ function TileIcon({ name, color }: { name: string; color: string }) {
 }
 
 export default function Home() {
+  // Get the real sessions from the database
+  const { data, isPending, isError } = useSessions()
+
+  // Earliest session first
+  const sessions = [...(data ?? [])].sort((a, b) => sortKey(a.starts_at) - sortKey(b.starts_at))
+  const next = sessions[0]
+
+  const tiles = [
+    { title: 'Create a Session', button: 'Start', to: '/sessions/new', color: '#3b9eff', icon: 'plus', tilt: 12 },
+    { title: 'Sign Up', button: 'Join', to: next ? `/sessions/${next.id}` : '#sessions', color: '#a87bff', icon: 'user', tilt: 0 },
+    { title: 'Edit Session', button: 'Update', to: next ? `/sessions/${next.id}/edit` : '#sessions', color: '#ffc247', icon: 'pen', tilt: -12 },
+  ]
+
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#060a1a] font-[Inter] text-[#eaf0ff]">
       <NeonBackground />
@@ -121,11 +125,18 @@ export default function Home() {
           </a>
         </div>
 
-        {/* 4. Sessions list */}
+        {/* 4. Sessions list – from the database */}
         <section id="sessions" className="scroll-mt-8">
           <h2 style={exo} className="mb-6 text-4xl font-extrabold italic text-[#f3f6ff]">
             Upcoming Sessions
           </h2>
+
+          {isPending && <p className="text-xl text-[#c9d2ea]">Loading sessions…</p>}
+          {isError && <p className="text-xl text-[#ff8fa3]">Couldn&apos;t load sessions. Is the server running?</p>}
+          {!isPending && !isError && sessions.length === 0 && (
+            <p className="text-xl text-[#c9d2ea]">No sessions yet. Create the first one!</p>
+          )}
+
           <ul className="flex flex-col gap-4">
             {sessions.map((session) => (
               <li
@@ -135,8 +146,9 @@ export default function Home() {
                 <div className="min-w-0 flex-1">
                   <h3 className="mb-1 text-2xl font-semibold text-[#f3f6ff]">{session.title}</h3>
                   <p className="text-base text-[#c9d2ea]">
-                    {session.day} · {session.startsAt} · {session.location} · {session.who}
+                    {prettyDay(session.starts_at)} · {prettyTime(session.starts_at)} · {session.location}
                   </p>
+                  {session.topic && <p className="mt-1 text-base text-[#9fb0d4]">{session.topic}</p>}
                 </div>
                 <div className="flex gap-3">
                   <Link

@@ -31,3 +31,4 @@ export async function deleteSession(id: number) {
 export async function addSignup(sessionId: number, name: string) {
   await request.post(`${rootUrl}/sessions/${sessionId}/signups`).send({ name })
 }
+
