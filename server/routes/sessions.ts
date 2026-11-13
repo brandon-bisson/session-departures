@@ -65,6 +65,17 @@ router.post('/signup', async (req, res) => {
   }
 })
 
+// GET route - who's signed up to a session (Sign up page)
+router.get('/:id/signups', async (req, res) => {
+  try {
+    const signups = await db.getSignUps(Number(req.params.id))
+    res.json(signups)
+  } catch (err) {
+    console.error(err)
+    res.sendStatus(500)
+  }
+})
+
 // ------ EXAMPLE THAT INCLUDES AUTH -----
 // router.post('/', checkJwt, async (req: JwtRequest, res, next) => {
 //   if (!req.auth?.sub) {

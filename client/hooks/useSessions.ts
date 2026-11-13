@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   getSessions,
+  getSignups,
   addSession,
   updateSession,
   deleteSession,
@@ -41,12 +42,21 @@ export function useDeleteSession() {
   })
 }
 
-// CREATE (signup): add a name to a session (session id + name wrapped in one object)
+// CREATE (signup): add a name to a session
 export function useAddSignup() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: ({ sessionId, name }: { sessionId: number; name: string }) =>
       addSignup(sessionId, name),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['sessions'] }),
+    onSuccess: (_data, { sessionId }) =>
+      queryClient.invalidateQueries({ queryKey: ['signups', sessionId] }),
+  })
+}
+
+// READ: who's signed up to one session
+export function useSignups(sessionId: number) {
+  return useQuery({
+    queryKey: ['signups', sessionId],
+    queryFn: () => getSignups(sessionId),
   })
 }

@@ -32,3 +32,15 @@ export async function addSignup(sessionId: number, name: string) {
   await request.post(`${rootUrl}/sessions/${sessionId}/signups`).send({ name })
 }
 
+// A row from the sign_ups table
+export interface SignUp {
+  id: number
+  sessions_id: number
+  name: string
+}
+
+// READ: who's signed up to one session
+export async function getSignups(sessionId: number): Promise<SignUp[]> {
+  const res = await request.get(`${rootUrl}/sessions/${sessionId}/signups`)
+  return res.body
+}
