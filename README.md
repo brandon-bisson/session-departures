@@ -4,6 +4,14 @@ A study session planner styled like a train station departure board. Each sessio
 
 Built in two days (12–13 Nov 2026) as a group project at [Dev Academy Aotearoa](https://devacademy.co.nz), with [Kathleen](https://github.com/mrsnuku54) and [Josh Davis](https://github.com/joshdavis1771).
 
+## Screenshots
+
+![Home page with the split-flap departure board](docs/screenshots/home.jpg)
+
+![Creating a session, with a live preview](docs/screenshots/new-departure.jpg)
+
+![A session page, styled as a boarding pass](docs/screenshots/boarding-pass.jpg)
+
 ## What it does
 
 - **Departure board:** lists every upcoming session.
